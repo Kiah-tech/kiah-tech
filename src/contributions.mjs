@@ -9,6 +9,7 @@ query($login: String!) {
         weeks {
           contributionDays {
             contributionCount
+            contributionLevel
             weekday
           }
         }
@@ -16,18 +17,6 @@ query($login: String!) {
     }
   }
 }`;
-
-// GitHub's own buckets are quartile-based. We reproduce a close-enough version:
-// anything > 0 is at least level 1, then split the rest across the observed max.
-function toLevel(count, max) {
-  if (count <= 0) return 0;
-  if (max <= 0) return 1;
-  const q = count / max;
-  if (q > 0.66) return 4;
-  if (q > 0.33) return 3;
-  if (q > 0.15) return 2;
-  return 1;
-}
 
 export async function fetchCalendar({ username, token }) {
   const res = await fetch("https://api.github.com/graphql", {
@@ -52,11 +41,6 @@ export async function fetchCalendar({ username, token }) {
     json.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
   if (!weeks) throw new Error(`No calendar for user "${username}"`);
 
-  const max = Math.max(
-    1,
-    ...weeks.flatMap((w) => w.contributionDays.map((d) => d.contributionCount))
-  );
-
   // Place each day at its weekday index (0=Sun..6=Sat) so rows stay aligned;
   // partial first/last weeks leave holes (undefined) rather than shifting rows.
   return weeks.map((w) => {
@@ -64,7 +48,13 @@ export async function fetchCalendar({ username, token }) {
     for (const d of w.contributionDays) {
       col[d.weekday] = {
         count: d.contributionCount,
-        level: toLevel(d.contributionCount, max),
+        level: ({
+          NONE: 0,
+          FIRST_QUARTILE: 1,
+          SECOND_QUARTILE: 2,
+          THIRD_QUARTILE: 3,
+          FOURTH_QUARTILE: 4,
+        })[d.contributionLevel] ?? 0,
       };
     }
     return col;
