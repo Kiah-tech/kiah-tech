@@ -241,28 +241,26 @@ export function buildSvg(grid) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="sans-serif">
   
-    <style>
-      :root {
-        --empty:#EEE7F7;
-        --l1:#DCC9F2;
-        --l2:#B995E5;
-        --l3:#9365CF;
-        --l4:#7042AD;
-        --pac:#FFD93B;
-        --pellet:#8B5CF6;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --empty:#171326;
-          --l1:#392653;
-          --l2:#593782;
-          --l3:#8052B5;
-          --l4:#B995E5;
-          --pac:#FFD93B;
-          --pellet:#DCC9F2;
-        }
-      }
-    </style>
+  <style>
+    :root {
+      --empty: #171326;
+      --l1: #392653;
+      --l2: #593782;
+      --l3: #8052B5;
+      --l4: #B995E5;
+      --pac: #FFD93B;
+      --pellet: #DCC9F2;
+    }
+
+    .empty { fill: var(--empty); }
+    .l1 { fill: var(--l1); }
+    .l2 { fill: var(--l2); }
+    .l3 { fill: var(--l3); }
+    .l4 { fill: var(--l4); }
+    .pac { fill: var(--pac); }
+    .pellet { fill: var(--pellet); }
+  </style>
+
 
     .empty { fill: var(--empty); }
     .l1 { fill: var(--l1); } .l2 { fill: var(--l2); }
