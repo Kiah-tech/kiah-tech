@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:09090f,45:312e81,100:6366f1&height=230&section=header&text=Zakiah%20Almontaser&fontSize=44&fontColor=ffffff&fontAlignY=38&desc=Software%20Engineer%20%7C%20Computer%20Science%20%7C%20AI%2FML&descAlignY=60&descSize=16" width="100%" alt="Zakiah Almontaser profile banner" />
 
-<img src="assets/kiah-avatar.png" width="280" alt="Illustrated portrait of Zakiah wearing her hijab and working at a laptop" />
+<img src="https://raw.githubusercontent.com/Kiah-tech/kiah-tech/main/assets/kiah-avatar.png" width="280" alt="Zakiah's illustrated developer avatar" />
 
 <br/>
 
