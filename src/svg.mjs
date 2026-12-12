@@ -193,7 +193,6 @@ export function buildSvg(grid) {
 
   const emptyCells = [];
   const squares = [];
-  const pellets = [];
   for (let w = 0; w < grid.length; w++) {
     for (let d = 0; d < ROWS; d++) {
       const cell = grid[w][d];
@@ -215,13 +214,7 @@ export function buildSvg(grid) {
         squares.push(
           `<rect class="l${cell.level}" x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="2">${pulse}${eat}</rect>`
         );
-      } else {
-        // Empty days are maze corridors dotted with pellets for Pac to eat.
-        pellets.push(
-          `<circle class="pellet" cx="${round(x + CELL / 2)}" cy="${round(y + CELL / 2)}" r="1.6">${eat}</circle>`
-        );
-      }
-    }
+      }    }
   }
 
   // Motion path through the cell centers.
@@ -249,27 +242,15 @@ export function buildSvg(grid) {
       --l3: #8052B5;
       --l4: #B995E5;
       --pac: #FFD93B;
-      --pellet: #DCC9F2;
     }
-
     .empty { fill: var(--empty); }
     .l1 { fill: var(--l1); }
     .l2 { fill: var(--l2); }
     .l3 { fill: var(--l3); }
     .l4 { fill: var(--l4); }
     .pac { fill: var(--pac); }
-    .pellet { fill: var(--pellet); }
-  </style>
-
-
-    .empty { fill: var(--empty); }
-    .l1 { fill: var(--l1); } .l2 { fill: var(--l2); }
-    .l3 { fill: var(--l3); } .l4 { fill: var(--l4); }
-    .pac { fill: var(--pac); }
-    .pellet { fill: var(--pellet); }
   </style>
   <g>${emptyCells.join("")}</g>
-  <g>${pellets.join("")}</g>
   <g>${squares.join("")}</g>
   ${pac}
 </svg>`;
