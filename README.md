@@ -138,3 +138,11 @@ A flashcard project for learning and reviewing concepts.
 <img src="https://komarev.com/ghpvc/?username=Kiah-tech&style=flat-square&color=8B5CF6&label=PROFILE+VIEWS" alt="Profile views" />
 
 </div>
+
+<p align="center">
+  <img
+    src="https://raw.githubusercontent.com/Kiah-tech/kiah-tech/output/pacman.svg"
+    width="100%"
+    alt="Pac-Man contribution animation"
+  />
+</p>
