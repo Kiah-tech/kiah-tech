@@ -122,7 +122,7 @@ A flashcard project for learning and reviewing concepts.
 
 <p align="center">
   <img
-    src="https://raw.githubusercontent.com/Kiah-tech/kiah-tech/output/pacman.svg"
+    src="https://raw.githubusercontent.com/Kiah-tech/kiah-tech/output/pacman.svg?v=purple-v2"
     width="100%"
     alt="Purple Pac-Man contribution graph"
   />
