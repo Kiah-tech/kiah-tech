@@ -122,13 +122,14 @@ A flashcard project for learning and reviewing concepts.
 
 <div align="center">
 
-<!-- Pac-Man animation will appear here after the GitHub Actions workflow is configured. -->
 <img
   src="https://raw.githubusercontent.com/Kiah-tech/kiah-tech/output/pacman.svg"
   width="100%"
   alt="Purple Pac-Man contribution graph"
 />
+
 </div>
+
 
 ---
 
