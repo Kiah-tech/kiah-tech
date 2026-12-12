@@ -120,15 +120,13 @@ A flashcard project for learning and reviewing concepts.
 
 ## 👾 Contribution arcade
 
-<div align="center">
-
-<img
-  src="https://raw.githubusercontent.com/Kiah-tech/kiah-tech/output/pacman.svg"
-  width="100%"
-  alt="Purple Pac-Man contribution graph"
-/>
-
-</div>
+<p align="center">
+  <img
+    src="https://raw.githubusercontent.com/Kiah-tech/kiah-tech/output/pacman.svg"
+    width="100%"
+    alt="Purple Pac-Man contribution graph"
+  />
+</p>
 
 
 ---
