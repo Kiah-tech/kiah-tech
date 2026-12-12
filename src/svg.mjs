@@ -203,7 +203,7 @@ export function buildSvg(grid) {
       const a = N > 1 ? i / (N - 1) : 0;
       const eat = eatAnim(a, fadeW, dur);
       emptyCells.push(
-        `<rect class="empty" x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="2"/>`
+        `<rect fill="#171326" x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="2"/>`
       );
       if (cell.level > 0) {
         // Busy days are "power tiles"; the busiest ones gently pulse.
@@ -212,7 +212,7 @@ export function buildSvg(grid) {
             ? `<animate attributeName="opacity" dur="1s" repeatCount="indefinite" values="1;0.55;1" keyTimes="0;0.5;1"/>`
             : "";
         squares.push(
-          `<rect class="l${cell.level}" x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="2">${pulse}${eat}</rect>`
+          `<rect fill="${["", "#392653", "#593782", "#8052B5", "#B995E5"][cell.level]}" x="${x}" y="${y}" width="${CELL}" height="${CELL}" rx="2">${pulse}${eat}</rect>`
         );
       }    }
   }
@@ -222,7 +222,7 @@ export function buildSvg(grid) {
     "M" + order.map(([w, d]) => `${round(cx(w))},${round(cy(d))}`).join(" L");
 
   const pac = `
-  <g class="pac">
+  <g fill="#FFD93B">
     <path d="${pacPath(MOUTH_SHUT)}">
       <animate attributeName="d" dur="${CHOMP}s" repeatCount="indefinite"
         calcMode="spline" keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"
@@ -234,22 +234,6 @@ export function buildSvg(grid) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="sans-serif">
   
-  <style>
-    :root {
-      --empty: #171326;
-      --l1: #392653;
-      --l2: #593782;
-      --l3: #8052B5;
-      --l4: #B995E5;
-      --pac: #FFD93B;
-    }
-    .empty { fill: var(--empty); }
-    .l1 { fill: var(--l1); }
-    .l2 { fill: var(--l2); }
-    .l3 { fill: var(--l3); }
-    .l4 { fill: var(--l4); }
-    .pac { fill: var(--pac); }
-  </style>
   <g>${emptyCells.join("")}</g>
   <g>${squares.join("")}</g>
   ${pac}
