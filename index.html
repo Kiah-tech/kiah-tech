@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiah's Mini Arcade</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--panel:#151321;--line:#393052;--purple:#a78bfa;--pink:#e879f9;--text:#e6edf3}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at top,#241b42,#0d1117 65%);font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text)}
+.arcade{width:min(100%,430px);border:1px solid var(--line);border-radius:14px;background:#0d1117;padding:16px;box-shadow:0 0 35px #8b5cf633}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--purple);font-weight:800;letter-spacing:1px}
+.screen{border:1px solid #43365e;background:linear-gradient(180deg,#17122a,#10101b);border-radius:10px;padding:12px;text-align:center}
+h1{font-size:19px;margin:4px 0;color:#e9ddff}.sub{color:#b6a5d9;font-size:11px;margin-bottom:10px}
+canvas{display:block;width:100%;height:auto;background:#0b0b15;border:1px solid #30264a;border-radius:7px;image-rendering:pixelated;touch-action:none}
+.stats{display:flex;justify-content:space-between;margin:10px 2px;color:#c4b5fd;font-size:12px}
+button{font:inherit;color:#f5f3ff;background:#38265c;border:1px solid #7655a9;border-radius:7px;padding:9px 13px;cursor:pointer}
+button:hover{background:#503580}button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.hint{text-align:center;color:#9387ad;font-size:10px;margin:10px 0 0}
+a{color:var(--purple);text-decoration:none}.footer{text-align:center;color:#8f83a7;font-size:10px;margin-top:12px}
+</style>
+</head>
+<body>
+<main class="arcade">
+ <div class="top"><span>KIAH.EXE</span><span>✦ MINI ARCADE ✦</span></div>
+ <section class="screen">
+  <h1>BYTE COLLECTOR</h1>
+  <div class="sub">Collect the glowing bytes. Avoid the bugs.</div>
+  <canvas id="game" width="360" height="300" aria-label="Byte Collector game area"></canvas>
+  <div class="stats"><span>SCORE: <b id="score">0</b></span><span>BEST: <b id="best">0</b></span><span>❤️ <b id="lives">3</b></span></div>
+  <div class="controls"><button id="start">▶ START</button><button id="pause">Ⅱ PAUSE</button><button id="reset">↻ RESET</button></div>
+  <p class="hint">Move: ← → or A / D · Mobile: drag on game area</p>
+ </section>
+ <div class="footer">A tiny game made with 💜 by <a href="https://github.com/Kiah-tech">Kiah</a></div>
+</main>
+<script>
+(()=> {
+const c=document.getElementById('game'),ctx=c.getContext('2d');
+const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),livesEl=document.getElementById('lives');
+let best=0;try{best=Number(localStorage.getItem('kiah-byte-best'))||0}catch{}
+bestEl.textContent=best;
+let player,bytes,bugs,score,lives,running,paused,frame,keys,overlay;
+const W=c.width,H=c.height;
+function fresh(){player={x:W/2-13,y:H-34,w:26,h:18,speed:4.2};bytes=[];bugs=[];score=0;lives=3;frame=0;running=false;paused=false;keys={};overlay='PRESS START';paint()}
+function spawn(){if(frame%48===0)bytes.push({x:12+Math.random()*(W-24),y:-10,s:5+Math.random()*2,v:2.1+Math.min(score/100,2)});
+if(frame%77===0)bugs.push({x:12+Math.random()*(W-24),y:-12,s:8,v:2.2+Math.random()*1.4})}
+function hit(a,b){return a.x-a.w/2<b.x+b.s&&a.x+a.w/2>b.x-b.s&&a.y-a.h/2<b.y+b.s&&a.y+a.h/2>b.y-b.s}
+function update(){if(!running||paused)return;frame++;if(keys.ArrowLeft||keys.a)player.x-=player.speed;if(keys.ArrowRight||keys.d)player.x+=player.speed;player.x=Math.max(player.w/2,Math.min(W-player.w/2,player.x));spawn();
+bytes=bytes.filter(o=>{o.y+=o.v;if(hit(player,o)){score+=10;scoreEl.textContent=score;return false}return o.y<H+10});
+bugs=bugs.filter(o=>{o.y+=o.v;if(hit(player,o)){lives--;livesEl.textContent=lives;return false}return o.y<H+15});
+if(lives<=0){running=false;overlay='GAME OVER · TRY AGAIN';if(score>best){best=score;bestEl.textContent=best;try{localStorage.setItem('kiah-byte-best',best)}catch{}}}}
+function pixel(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#0b0b15';ctx.fillRect(0,0,W,H);
+for(let i=0;i<35;i++){let x=(i*67)%W,y=(i*43+frame*.25)%H;pixel(x,y,2,2,'#392a59')}
+bytes.forEach(o=>{ctx.shadowColor='#c4b5fd';ctx.shadowBlur=12;pixel(o.x-o.s/2,o.y-o.s/2,o.s,o.s,'#c4b5fd');ctx.shadowBlur=0});
+bugs.forEach(o=>{pixel(o.x-o.s,o.y-o.s/2,o.s*2,o.s,'#fb7185');pixel(o.x-o.s/2,o.y-o.s,3,3,'#fecdd3');pixel(o.x+o.s/2-2,o.y-o.s,3,3,'#fecdd3')});
+let p=player;pixel(p.x-p.w/2,p.y-p.h/2,p.w,p.h,'#8b5cf6');pixel(p.x-p.w/2+5,p.y-p.h/2-6,16,7,'#c4b5fd');pixel(p.x-7,p.y-2,3,3,'#0d1117');pixel(p.x+4,p.y-2,3,3,'#0d1117');
+if(overlay){ctx.fillStyle='#0b0b15bb';ctx.fillRect(0,0,W,H);ctx.textAlign='center';ctx.fillStyle='#e9ddff';ctx.font='bold 16px ui-monospace,monospace';ctx.fillText(overlay,W/2,H/2);ctx.fillStyle='#b6a5d9';ctx.font='11px ui-monospace,monospace';ctx.fillText('Collect bytes · dodge bugs',W/2,H/2+22)}}
+function paint(){draw()}
+function loop(){update();draw();requestAnimationFrame(loop)}
+function start(){if(lives<=0)fresh();running=true;paused=false;overlay=''}
+document.getElementById('start').onclick=start;
+document.getElementById('pause').onclick=()=>{if(running){paused=!paused;overlay=paused?'PAUSED':'';if(!paused)overlay=''}};
+document.getElementById('reset').onclick=fresh;
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key===' '&&!running)start()});
+addEventListener('keyup',e=>keys[e.key]=false);
+function move(e){const r=c.getBoundingClientRect();player.x=(e.clientX-r.left)*W/r.width}
+c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);move(e)});c.addEventListener('pointermove',e=>{if(e.buttons)move(e)});
+fresh();loop();
+})();
+</script>
+</body></html>
