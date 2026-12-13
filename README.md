@@ -1,4 +1,4 @@
-ƒ<div align="center">
+<div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:09090f,45:312e81,100:6366f1&height=230&section=header&text=Zakiah%20Fadel&fontSize=44&fontColor=ffffff&fontAlignY=38&desc=Software%20Engineer%20%7C%20Computer%20Science%20%7C%20AI%2FML&descAlignY=60&descSize=16" width="100%" alt="Zakiah Fadel profile banner" />
 
