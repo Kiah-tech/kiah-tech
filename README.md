@@ -21,11 +21,11 @@
 <tr>
 <td width="34%" align="center" valign="middle">
 
-<a href="https://kiah-tech.github.io/kiah-tech/"><img src="https://img.shields.io/badge/▶_PLAY-MINI_ARCADE-8B5CF6?style=for-the-badge&labelColor=171324" alt="Play Kiah's mini arcade" /></a>
+<img src="assets/luffy-gear5-arcade.gif" width="250" alt="Gear 5 Luffy laughing under a purple moon" />
+
+**Zakiah (Kiah)**
 
 *Computer Science student · Developer*
-
-<sub>✦ Collect bytes · dodge bugs ✦</sub>
 
 </td>
 <td width="66%" valign="middle">
